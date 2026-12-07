@@ -84,5 +84,5 @@ if __name__ == "__main__":
     partidas = int(sys.argv[1]) if len(sys.argv) > 1 else 10000
     semilla = int(sys.argv[2]) if len(sys.argv) > 2 else 2024
     print(f"Minimax contra minimax, {partidas} partidas por juego, semilla {semilla}")
-    for variante in ("base", "A", "B"):
+    for variante in juego.VARIANTES_VALIDAS:  # las variantes que el grupo dejó activas
         experimento(variante, partidas, semilla)

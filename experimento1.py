@@ -4,7 +4,7 @@ Se usa minimax puro, sin caché, para reportar el tamaño real del árbol.
 Los valores son desde el punto de vista del PNJ: a la persona le conviene
 la acción de MENOR valor. V0 < 0 significa ventaja para la persona.
 
-Uso:  python experimento1.py [base|A|B ...]      (por defecto los tres)
+Uso:  python experimento1.py [base|A ...]   (por defecto todas las de juego.VARIANTES_VALIDAS)
 """
 import sys
 import time
@@ -42,6 +42,6 @@ def experimento(variante):
 
 
 if __name__ == "__main__":
-    variantes = sys.argv[1:] or ["base", "A", "B"]
+    variantes = sys.argv[1:] or list(juego.VARIANTES_VALIDAS)
     for v in variantes:
         experimento(v)
