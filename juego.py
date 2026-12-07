@@ -8,10 +8,12 @@ PECES_INICIALES = (0, 3, 3, 4, 1)
 UMBRAL_ANZUELO = (7, 2, 3, 4, 6)
 VECINOS = ((0, 1, 2), (1, 0, 3), (2, 0, 3), (3, 1, 2, 4), (4, 3))
 
-VARIANTE = "base"   # "base", "A" o "B"
+VARIANTES_VALIDAS = ("base", "A")   # la variante elegida por el grupo
 
 def configurar(variante):
     global VARIANTE
+    if variante not in VARIANTES_VALIDAS:
+        raise ValueError(f"Variante no disponible: {variante}. Use {VARIANTES_VALIDAS}.")
     VARIANTE = variante
 
 @dataclass(frozen=True)
@@ -168,5 +170,5 @@ def aplicar_tormenta(estado, jugador):
 
 
 if __name__ == "__main__":
-    for v in ("base", "A", "B"):
+    for v in VARIANTES_VALIDAS:
         verificar(v)
