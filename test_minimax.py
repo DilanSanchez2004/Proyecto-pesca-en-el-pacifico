@@ -43,14 +43,29 @@ class TestMinimax(unittest.TestCase):
                          redes_usadas=(True, True))
         self.assertEqual(minimax.valor(e), 1)
 
-    # ------------------------------------------------------------------
-    # Completar con los datos de la sección 4.1 del PDF y quitar el skip.
-    @unittest.skip("Falta pegar el estado del ejemplo de la sección 4.1")
     def test_ejemplo_seccion_4_1(self):
-        juego.configurar("base")        # o la variante que use el ejemplo
-        e = juego.Estado(turno=0, zonas=(0, 0), peces=(0, 0, 0, 0, 0), puntos=(0, 0),
-                         redes_usadas=(False, False))      # <- reemplazar por el estado del PDF
+        """Ejemplo del PDF: turno 6, empate 2-2, PNJ en Manglar (1 pez), persona en
+        Mar abierto, 4 peces en Arrecife, PNJ sin red. Debe dar 5/6 (quedarse en Manglar)."""
+        juego.configurar("base")
+        e = juego.Estado(turno=5, zonas=(juego.MAR_ABIERTO, juego.MANGLAR),
+                         peces=(0, 1, 3, 4, 1), puntos=(2, 2),
+                         redes_usadas=(True, True))
         self.assertAlmostEqual(minimax.valor(e), 5 / 6, delta=TOL)
+
+    def test_variante_B_tormenta(self):
+        """Último turno, empate 3-3, el PNJ solo puede pescar en Arrecife (anzuelo, 1/2).
+
+        Captura (1/2): 6-3; con tormenta (1/4) queda 5-3, gana igual    -> +1
+        Falla   (1/2): 3-3; sin tormenta (3/4) empate 0, con tormenta (1/4) 2-3 -> -1/4
+        Valor = 1/2 * 1 + 1/2 * (-1/4) = 3/8   (en el juego base sería 1/2)
+        """
+        e = juego.Estado(turno=5, zonas=(juego.PUERTO, juego.ARRECIFE),
+                         peces=(0, 0, 0, 2, 0), puntos=(3, 3),
+                         redes_usadas=(True, True))
+        juego.configurar("base")
+        self.assertAlmostEqual(minimax.valor(e), 1 / 2, delta=TOL)
+        juego.configurar("B")
+        self.assertAlmostEqual(minimax.valor(e), 3 / 8, delta=TOL)
 
 
 if __name__ == "__main__":

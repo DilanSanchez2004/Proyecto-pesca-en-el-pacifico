@@ -8,7 +8,9 @@ PECES_INICIALES = (0, 3, 3, 4, 1)
 UMBRAL_ANZUELO = (7, 2, 3, 4, 6)
 VECINOS = ((0, 1, 2), (1, 0, 3), (2, 0, 3), (3, 1, 2, 4), (4, 3))
 
-VARIANTES_VALIDAS = ("base", "A")   # la variante elegida por el grupo
+# "base" = juego base, "A" = carnada, "B" = mal tiempo
+VARIANTES_VALIDAS = ("base", "A", "B")
+VARIANTE = "base"   # valor por defecto si no se llama a configurar()
 
 def configurar(variante):
     global VARIANTE
