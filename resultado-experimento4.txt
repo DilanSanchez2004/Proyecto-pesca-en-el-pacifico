@@ -1,0 +1,96 @@
+==============================================================================
+Juego base   (10000 partidas minimax vs minimax, semilla 2024, 8.8 s)
+==============================================================================
+  V0 = -0.1181   promedio = -0.1202   PNJ gana 43.4 %, empates 1.1 %, persona gana 55.5 %
+  Primera acción óptima de la persona: Bahía, anzuelo
+
+  Visitas por partida a las zonas de riesgo
+  Zona           Persona    PNJ  Total
+  Arrecife         1.223  1.561  2.784
+  Mar abierto      0.192  0.209  0.401
+
+  Visitas por turno (promedio por partida)
+  Turno                Arrecife  Mar abierto
+  Turno 1 (Persona)       0.000        0.000
+  Turno 2 (PNJ)           0.000        0.000
+  Turno 3 (Persona)       1.000        0.000
+  Turno 4 (PNJ)           0.917        0.000
+  Turno 5 (Persona)       0.223        0.192
+  Turno 6 (PNJ)           0.644        0.209
+
+==============================================================================
+Juego A   (10000 partidas minimax vs minimax, semilla 2024, 10.6 s)
+==============================================================================
+  V0 = -0.1059   promedio = -0.1140   PNJ gana 43.1 %, empates 2.3 %, persona gana 54.5 %
+  Primera acción óptima de la persona: Bahía, anzuelo
+
+  Visitas por partida a las zonas de riesgo
+  Zona           Persona    PNJ  Total
+  Arrecife         1.108  1.598  2.707
+  Mar abierto      0.513  0.194  0.708
+
+  Visitas por turno (promedio por partida)
+  Turno                Arrecife  Mar abierto
+  Turno 1 (Persona)       0.000        0.000
+  Turno 2 (PNJ)           0.000        0.000
+  Turno 3 (Persona)       1.000        0.000
+  Turno 4 (PNJ)           0.914        0.000
+  Turno 5 (Persona)       0.108        0.513
+  Turno 6 (PNJ)           0.685        0.194
+
+  Carnada: se usa en 100.0 % de las partidas (1.809 usos por partida)
+
+  Dónde y cuándo se usa la carnada
+  Quién y turno              Zona  Usos  % partidas
+  Persona, turno 3       Arrecife  7137      71.4 %
+  Persona, turno 5          Bahía   827       8.3 %
+  Persona, turno 5       Arrecife  1083      10.8 %
+  Persona, turno 5    Mar abierto   953       9.5 %
+  PNJ, turno 4           Arrecife  6315      63.1 %
+  PNJ, turno 6            Manglar   187       1.9 %
+  PNJ, turno 6              Bahía   561       5.6 %
+  PNJ, turno 6           Arrecife  1024      10.2 %
+
+==============================================================================
+Juego B   (10000 partidas minimax vs minimax, semilla 2024, 10.8 s)
+==============================================================================
+  V0 = -0.0904   promedio = -0.0997   PNJ gana 41.6 %, empates 6.9 %, persona gana 51.5 %
+  Primera acción óptima de la persona: Bahía, anzuelo
+
+  Visitas por partida a las zonas de riesgo
+  Zona           Persona    PNJ  Total
+  Arrecife         1.318  0.870  2.188
+  Mar abierto      0.072  0.115  0.187
+
+  Visitas por turno (promedio por partida)
+  Turno                Arrecife  Mar abierto
+  Turno 1 (Persona)       0.000        0.000
+  Turno 2 (PNJ)           0.000        0.000
+  Turno 3 (Persona)       1.000        0.000
+  Turno 4 (PNJ)           0.371        0.000
+  Turno 5 (Persona)       0.318        0.072
+  Turno 6 (PNJ)           0.499        0.115
+
+  Tormentas por partida: persona 0.344, PNJ 0.244
+
+==============================================================================
+Resumen
+==============================================================================
+
+  Comparación
+  Juego         V0  Promedio  Visitas riesgo/partida
+  base     -0.1181   -0.1202                   3.185
+  A        -0.1059   -0.1140                   3.414
+  B        -0.0904   -0.0997                   2.375
+
+==============================================================================
+Efecto de la caché (primer cálculo del valor de las acciones iniciales)
+==============================================================================
+
+  Nodos y tiempo
+  Juego    Nodos sin caché   Tiempo  Nodos con caché  Tiempo  Estados en caché
+  base             662,406   2.74 s           50,752  0.49 s            24,567
+  A              4,422,226  18.60 s          220,396  2.43 s            95,174
+  B              1,762,442   8.87 s          119,890  1.59 s            66,009
+
+  (con y sin caché los valores y la acción elegida son idénticos)
