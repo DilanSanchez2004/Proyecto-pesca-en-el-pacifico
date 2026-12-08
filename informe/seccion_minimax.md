@@ -155,13 +155,7 @@ Se jugaron **10 000 partidas** de minimax contra minimax en cada juego.
 - **La mejor primera jugada no cambia**, pero las variantes le quitan un poco de ventaja a la persona: $V_0$ se acerca a 0, sobre todo en B.
 - **Variante A:** la carnada se usa en **todas las partidas**, casi siempre por los dos jugadores. Nadie la gasta en el primer turno: se guarda para el **Arrecife**, la zona que más vale. La persona la usa ahí en el turno 3 (71 % de las partidas) y el PNJ en el turno 4 (63 %). Además, con carnada la persona va casi tres veces más a Mar abierto en su último turno, porque su probabilidad de pescar sube de $\frac{1}{6}$ a $\frac{2}{6}$.
 - **Variante B:** el PNJ **evita el Arrecife** (lo visita 0.87 veces por partida frente a 1.56 en el base) y Mar abierto se visita la mitad. Cada partida tiene en promedio 0.34 tormentas para la persona y 0.24 para el PNJ. Como la tormenta quita puntos, los **empates suben** de 1.1 % a 6.9 %.
-- **Memoria de estados (caché):** el PNJ guarda el valor de las situaciones que ya calculó para no repetir cuentas. Las decisiones son idénticas con y sin ella, pero el trabajo baja mucho:
-
-| Juego | Nodos sin caché | Nodos con caché | Tiempo sin / con |
-|---|:-:|:-:|:-:|
-| Base | 662 406 | 50 752 | 2.7 s / 0.5 s |
-| A | 4 422 226 | 220 396 | 18.6 s / 2.4 s |
-| B | 1 762 442 | 119 890 | 8.9 s / 1.6 s |
+- **Memoria de estados (caché):** el PNJ guarda el valor de las situaciones que ya calculó para no repetir cuentas. Las decisiones son idénticas con y sin ella, pero el trabajo baja mucho.
 
 ## 9. Conclusiones
 
