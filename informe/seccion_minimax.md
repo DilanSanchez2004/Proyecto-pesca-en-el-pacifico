@@ -165,4 +165,4 @@ Se jugaron **10 000 partidas** de minimax contra minimax en cada juego.
 4. **El minimax es el mejor PNJ.** Le gana al voraz y al aleatorio en los tres juegos, y aprovecha los errores del rival: contra una persona que juega al azar gana unas 7 de cada 10 partidas.
 5. **El minimax no busca más puntos, sino más probabilidad de ganar.** Con el marcador empatado prefiere un punto casi seguro, y cuando va perdiendo se arriesga en las zonas que más valen.
 6. **Las variantes cambian la forma de jugar, pero no la primera jugada.** En A la carnada se guarda para el Arrecife; en B el PNJ evita las zonas con tormenta y hay más empates.
-7. **La memoria de estados hace posible jugar sin esperas.** Da los mismos resultados con entre 13 y 20 veces menos trabajo.
+7. **La memoria de estados hace posible jugar sin esperas.** Da los mismos resultados con mucho menos trabajo.
