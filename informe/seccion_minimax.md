@@ -123,26 +123,14 @@ Se enfrentan tres PNJ (**minimax**, **voraz** y **aleatorio**) a dos personas si
 
 ## 7. Árbol de los dos últimos turnos
 
-Partida real del juego base (semilla 74). Al iniciar el turno 5: persona en la Bahía, PNJ en el Arrecife, **empate 2-2**, redes usadas. Peces: Manglar 3, Bahía 1, Arrecife 4, Mar abierto 1.
+Partida real del juego base (semilla 1668). Al iniciar el turno 5: persona en la Bahía (sin peces), PNJ en el Arrecife, **empate 6-6**, redes usadas. Peces: Manglar 3, Bahía 0, Arrecife 2, Mar abierto 1.
 
-```
-MIN (persona, turno 5)
- |-- Bahía, anzuelo     AZAR d6: 3 o más (2/3): va 4-2 --> MAX-A = 0
- |                               1 o 2   (1/3): va 2-2 --> MAX-B = 5/6
- |-- Puerto             sin dado: va 2-2              --> MAX-C = 5/6
- +-- Arrecife, anzuelo  AZAR d6: 5 o más (1/3): va 5-2 --> MAX-D = -2/3
-                        (estorbo) 1 a 4 (2/3): va 2-2 --> MAX-E = 5/6
+![Árbol de los turnos 5 y 6, hecho a mano](arbol_a_mano.jpg)
 
-MAX-A (PNJ, turno 6, va perdiendo 4-2)
- |-- Arrecife, anzuelo     AZAR d6: 4 o más (1/2): gana 5-4 (+1)
- |                                  1 a 3   (1/2): pierde   (-1)  --> 0
- |-- Manglar, anzuelo      gane o no el pez, pierde        (-1)  --> -1
- |-- Bahía                 sin peces: pierde               (-1)  --> -1
- +-- Mar abierto, anzuelo  AZAR d6: solo 6 (1/6): +1 / (5/6): -1  --> -2/3
-```
+El triángulo hacia abajo es la persona (MIN), los triángulos hacia arriba son el PNJ (MAX), los círculos son el dado (AZAR) y abajo está el marcador final con su utilidad. La línea roja es lo que pasó en la partida.
 
 $$
-V(\text{raíz}) = \min\left(\underbrace{\tfrac{2}{3}\cdot 0 + \tfrac{1}{3}\cdot\tfrac{5}{6}}_{\text{Bahía}=\frac{5}{18}},\ \underbrace{\tfrac{5}{6}}_{\text{Puerto}},\ \underbrace{\tfrac{1}{3}\cdot\left(-\tfrac{2}{3}\right) + \tfrac{2}{3}\cdot\tfrac{5}{6}}_{\text{Arrecife}=\frac{1}{3}}\right) = \tfrac{5}{18} \approx 0.278
+V(\text{raíz}) = \min\left(\underbrace{\tfrac{1}{3}\cdot\left(-\tfrac{2}{3}\right) + \tfrac{2}{3}\cdot\tfrac{5}{6}}_{\text{Arrecife}=\frac{1}{3}},\ \underbrace{\tfrac{5}{6}}_{\text{Puerto}},\ \underbrace{\tfrac{5}{6}}_{\text{Bahía}}\right) = \tfrac{1}{3} \approx 0.333
 $$
 
-Es el mismo valor que calcula `minimax.valor`. En la partida, la persona fue a la Bahía y pescó (4-2). En MAX-A el PNJ eligió el **Arrecife**: el Manglar es casi seguro, pero 1 punto no le alcanza para ganar. Pescó y **ganó 5 a 4**. Con el marcador empatado (MAX-B, C y E) prefiere el Manglar, porque le basta 1 punto seguro. **Minimax no busca más puntos, sino más probabilidad de ganar.**
+Es el mismo valor que calcula `minimax.valor`. En la partida, la persona fue al Puerto y el PNJ pescó con anzuelo en el Manglar ($\frac{5}{6}$): sacó 2 o más y **ganó 7 a 6**. Con el marcador empatado, el PNJ prefiere el Manglar, porque le basta 1 punto casi seguro. Si la persona hubiera pescado en el Arrecife y quedado 9-6, el PNJ ya no podría ganar con el Manglar y tendría que arriesgar. **Minimax no busca más puntos, sino más probabilidad de ganar.**
