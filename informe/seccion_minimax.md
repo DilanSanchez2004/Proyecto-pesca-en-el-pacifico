@@ -1,7 +1,10 @@
 # Minimax con decisiones aleatorias
 
-**Autores:** Santiago Andrey Morales Valencia — 2380753
-Dilan Joseph Sanchez Silva — 2380492
+**Autores:**
+
+- Santiago Andrey Morales Valencia — 2380753
+- Dilan Joseph Sanchez Silva — 2380492
+- Valentina Betancourt Caicedo — 202459411
 
 ## 1. Cómo decide el PNJ
 
@@ -134,3 +137,38 @@ V(\text{raíz}) = \min\left(\underbrace{\tfrac{1}{3}\cdot\left(-\tfrac{2}{3}\rig
 $$
 
 Es el mismo valor que calcula `minimax.valor`. En la partida, la persona fue al Puerto y el PNJ pescó con anzuelo en el Manglar ($\frac{5}{6}$): sacó 2 o más y **ganó 7 a 6**. Con el marcador empatado, el PNJ prefiere el Manglar, porque le basta 1 punto casi seguro. Si la persona hubiera pescado en el Arrecife y quedado 9-6, el PNJ ya no podría ganar con el Manglar y tendría que arriesgar. **Minimax no busca más puntos, sino más probabilidad de ganar.**
+
+## 8. Experimento 4: cómo cambian las variantes el juego
+
+Se jugaron **10 000 partidas** de minimax contra minimax en cada juego.
+
+| | Base | A (carnada) | B (tormenta) |
+|---|:-:|:-:|:-:|
+| Valor inicial $V_0$ | $-0.118$ | $-0.106$ | $-0.090$ |
+| Mejor primera jugada de la persona | Bahía, anzuelo | Bahía, anzuelo | Bahía, anzuelo |
+| Gana la persona | 55.5 % | 54.5 % | 51.5 % |
+| Empate | 1.1 % | 2.3 % | 6.9 % |
+| Gana el PNJ | 43.4 % | 43.1 % | 41.6 % |
+| Visitas al Arrecife por partida (persona / PNJ) | 1.22 / 1.56 | 1.11 / 1.60 | 1.32 / 0.87 |
+| Visitas a Mar abierto por partida (persona / PNJ) | 0.19 / 0.21 | 0.51 / 0.19 | 0.07 / 0.12 |
+
+- **La mejor primera jugada no cambia**, pero las variantes le quitan un poco de ventaja a la persona: $V_0$ se acerca a 0, sobre todo en B.
+- **Variante A:** la carnada se usa en **todas las partidas**, casi siempre por los dos jugadores. Nadie la gasta en el primer turno: se guarda para el **Arrecife**, la zona que más vale. La persona la usa ahí en el turno 3 (71 % de las partidas) y el PNJ en el turno 4 (63 %). Además, con carnada la persona va casi tres veces más a Mar abierto en su último turno, porque su probabilidad de pescar sube de $\frac{1}{6}$ a $\frac{2}{6}$.
+- **Variante B:** el PNJ **evita el Arrecife** (lo visita 0.87 veces por partida frente a 1.56 en el base) y Mar abierto se visita la mitad. Cada partida tiene en promedio 0.34 tormentas para la persona y 0.24 para el PNJ. Como la tormenta quita puntos, los **empates suben** de 1.1 % a 6.9 %.
+- **Memoria de estados (caché):** el PNJ guarda el valor de las situaciones que ya calculó para no repetir cuentas. Las decisiones son idénticas con y sin ella, pero el trabajo baja mucho:
+
+| Juego | Nodos sin caché | Nodos con caché | Tiempo sin / con |
+|---|:-:|:-:|:-:|
+| Base | 662 406 | 50 752 | 2.7 s / 0.5 s |
+| A | 4 422 226 | 220 396 | 18.6 s / 2.4 s |
+| B | 1 762 442 | 119 890 | 8.9 s / 1.6 s |
+
+## 9. Conclusiones
+
+1. **El minimax calcula bien.** En los tres juegos, el promedio de 10 000 partidas queda dentro del intervalo esperado alrededor de $V_0$, y los cálculos a mano (el ejemplo de la sección 4.1 del enunciado y el árbol de la sección 7) dan lo mismo que el código.
+2. **La persona tiene una pequeña ventaja** en los tres juegos ($V_0 < 0$), porque juega primero y llega antes a los peces. Si los dos juegan perfecto, la persona gana cerca del 55 % de las partidas.
+3. **La suerte pesa mucho.** Aun jugando perfecto, la persona pierde más de 4 de cada 10 partidas.
+4. **El minimax es el mejor PNJ.** Le gana al voraz y al aleatorio en los tres juegos, y aprovecha los errores del rival: contra una persona que juega al azar gana unas 7 de cada 10 partidas.
+5. **El minimax no busca más puntos, sino más probabilidad de ganar.** Con el marcador empatado prefiere un punto casi seguro, y cuando va perdiendo se arriesga en las zonas que más valen.
+6. **Las variantes cambian la forma de jugar, pero no la primera jugada.** En A la carnada se guarda para el Arrecife; en B el PNJ evita las zonas con tormenta y hay más empates.
+7. **La memoria de estados hace posible jugar sin esperas.** Da los mismos resultados con entre 13 y 20 veces menos trabajo.
